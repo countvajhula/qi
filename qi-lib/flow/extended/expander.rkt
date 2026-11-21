@@ -279,7 +279,8 @@ core language's use of #%app, etc.).
     (clos (onex:closed-floe a:closure-arg ...))
     (~>/form (clos f)
              #:when (eq? 'right (syntax-property this-syntax 'chirality))
-             #'(clos (f __₀ __₁)))
+             #:with ff (make-right-chiral #'f)
+             #'(clos (ff __₀ __₁)))
     (~>/form (clos f)
              #'(clos (f __₁ __₀)))
     clos
