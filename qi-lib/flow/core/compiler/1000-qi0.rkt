@@ -468,7 +468,7 @@ already handled during expansion by Syntax Spec.
                                 (~> (gen args) △)
                                 (gen prarg-post ...))
                             onex)))]
-      [(_ onex arg ...)
+      [(_ (onex arg ...))
        #:when (memq '_₁ (syntax->datum #'(arg ...)))
        #:with (envpos ...) (filter (λ (s)
                                      (eq? '_₁ (syntax-e s)))
