@@ -6,6 +6,7 @@
          blanket-template-form
          fine-template-form
          partial-application-form
+         closure-non-template-form
          any-stx
          ;; only provided for use in unit tests
          make-right-chiral)
@@ -63,6 +64,14 @@
   ;; "prarg" = "pre-supplied argument"
   (pattern
    (natex prarg:pre-supplied-argument ...+)))
+
+(define-syntax-class closure-non-template-form
+  (pattern
+    (arg ...)
+    #:when (let ([datum-args (syntax->datum #'(arg ...))])
+             (not
+              (or (memq '_₀ datum-args)
+                  (memq '_₁ datum-args))))))
 
 (define-syntax-class any-stx
   (pattern _))

@@ -276,6 +276,16 @@ core language's use of #%app, etc.).
              #'(clos onex #:left (prarg-pre ...) (prarg-mid ...) (prarg-post ...)))
     (~>/form (clos (onex prarg-pre ... (~datum __₀) prarg-mid ... (~datum __₁) prarg-post ...))
              #'(clos onex #:right (prarg-pre ...) (prarg-mid ...) (prarg-post ...)))
+    ;; if there are no _₁ or _₀, expand to an explicit blanket closure template
+    (~>/form (clos f:closure-non-template-form)
+             #:when (eq? 'right (syntax-property this-syntax 'chirality))
+             #:with (g arg ...) #'f
+             #:with ff (make-right-chiral #'g)
+             #'(clos (ff arg ... __₀ __₁)))
+    (~>/form (clos f:closure-non-template-form)
+             #:with (ff arg ...) #'f
+             #'(clos (ff __₁ __₀ arg ...)))
+    ;; closure with fine-grained template
     (clos (onex:closed-floe a:closure-arg ...))
     (~>/form (clos f)
              #:when (eq? 'right (syntax-property this-syntax 'chirality))
