@@ -92,6 +92,10 @@ core language's use of #%app, etc.).
     ;; semantics. The expander would assume it is a syntax error
     ;; from that perspective.
     (~> ((~literal _) arg ...) #'(#%fine-template (_ arg ...)))
+    ;; Implicit closure syntax — any template containing a
+    ;; numbered placeholder is a closure.
+    (~> (a ... (~datum __₀) b ...) #'(clos (a ... __₀ b ...)))
+    (~> (a ... (~datum _₀) b ...) #'(clos (a ... _₀ b ...)))
     _
     ground
     amp

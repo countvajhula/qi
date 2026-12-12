@@ -1711,13 +1711,11 @@
                         "d")
                        "0abcdef"))))
      (test-suite
-      "flow and ☯ aliases"
-      (check-equal? ((☯ (~> (☯ sqr) (_ 3))))
-                    9
-                    "☯ is an alias for clos")
-      (check-equal? ((☯ (~> (flow sqr) (_ 3))))
-                    9
-                    "flow is an alias for clos"))))
+      "Implicit closure syntax"
+      (check-equal? ((☯ (~> (sqr __₁ __₀) (_ 3))))
+                    9)
+      (check-equal? ((☯ (~> (string-append _₁ _₀) (_ "b"))) "a")
+                    "ab"))))
 
    (test-suite
     "language extension"
