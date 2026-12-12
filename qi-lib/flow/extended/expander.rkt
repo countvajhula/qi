@@ -85,6 +85,7 @@ core language's use of #%app, etc.).
     ;; to consider alternatives
 
     (gen e:racket-expr ...)
+    (flow f:closed-floe)
     ;; Ad hoc expansion rule to allow _ to be used in application
     ;; position in a template.
     ;; Without it, (_ v ...) would be treated as an error since

@@ -162,9 +162,7 @@
 (define-qi-syntax-rule (rectify v:expr ...)
   (if live? _ (gen v ...)))
 
-(define-qi-alias flow clos)
-
-(define-qi-alias ☯ clos)
+(define-qi-alias ☯ flow)
 
 ;;; High level circuit elements
 

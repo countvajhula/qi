@@ -45,6 +45,8 @@
 
     [((~datum gen) ex:expr ...)
      #'(λ _ (values ex ...))]
+    [((~datum flow) f:clause)
+     #'(λ _ (qi0->racket f))]
     ;; pass-through (identity flow)
     [(~datum _) #'values]
     ;; routing

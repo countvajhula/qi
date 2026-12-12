@@ -15,10 +15,10 @@
                      syntax/parse
                      (only-in "private/util.rkt"
                               report-syntax-error))
-         "flow/extended/expander.rkt"
+         (rename-in "flow/extended/expander.rkt"
+                    [flow ~flow])
          "flow/core/compiler.rkt"
          (rename-in "flow/extended/forms.rkt"
-                    [flow ~flow]
                     [☯ ~☯])
          (for-syntax "flow/extended/util.rkt")
          (only-in "private/util.rkt"

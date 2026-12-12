@@ -347,6 +347,22 @@
      (check-equal? ((☯ (λ (v) v)) 3) 3)
      (check-equal? ((☯ (λ () 3))) 3))
     (test-suite
+     "flow and ☯"
+     (check-equal? ((☯ (~> (flow sqr) (_ 3))))
+                   9)
+     (check-equal? ((☯ (~> (flow sqr) (_ 3))) 1 2 3)
+                   9
+                   "flow disregards environment arguments")
+     (check-equal? ((☯ (~> (flow (string-append _ _)) (_ "a" "bc"))))
+                   "abc"
+                   "flow may specify an application template")
+     (check-equal? ((☯ (~> (flow (string-append _₁ _₀)) (_ "a") (_ "bc"))))
+                   "abc"
+                   "flow may produce a closure")
+     (check-equal? ((☯ (~> (☯ sqr) (_ 3))))
+                   9
+                   "☯ alias for flow"))
+    (test-suite
      "elementary boolean gates"
      (test-suite
       "AND"
