@@ -472,7 +472,7 @@ already handled during expansion by Syntax Spec.
        #'(λ (f) (curryr f))]
       [(_ #:left () () ())
        #'(λ (f) (curry f))]
-      [(_ onex arg ...)
+      [(_ (onex arg ...))
        #:when (memq '_₁ (syntax->datum #'(arg ...)))
        #:with (envpos ...) (filter (λ (s)
                                      (eq? '_₁ (syntax-e s)))
